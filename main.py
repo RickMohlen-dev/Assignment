@@ -1,22 +1,25 @@
-print("=================")
-print("TASK MANAGER")
-print("=================")
+import os
 
 tasks = []
 
 while True:
+    os.system("cls")
+
+    print("=================")
+    print("TASK MANAGER")
+    print("=================")
     print("1. Add task")
     print("2. List tasks")
     print("3. Complete task")
     print("4. Delete task")
     print("5. Exit")
 
-    choice = input("Choose an option: ")
+    choice = input("\nChoose an option: ")
 
-    print()
+    pause = True
 
     if choice == "1":
-        title = input("Enter task title: ")
+        title = input("\nEnter task title: ")
 
         task = {
             "title": title,
@@ -24,14 +27,13 @@ while True:
         }
 
         tasks.append(task)
-
-        print("Task added successfully!")
+        print("\nTask added successfully!")
 
     elif choice == "2":
         if len(tasks) == 0:
-            print("No tasks found.")
+            print("\nNo tasks found.")
         else:
-            print("=================")
+            print("\n=================")
             print("YOUR TASKS")
             print("=================")
 
@@ -41,49 +43,58 @@ while True:
 
     elif choice == "3":
         if len(tasks) == 0:
-            print("No tasks to complete.")
+            print("\nNo tasks to complete.")
         else:
+            print("\nYOUR TASKS")
+
             for number, task in enumerate(tasks, start=1):
-                print(f"{number}. {task['title']}")
+                status = "[X]" if task["completed"] else "[ ]"
+                print(f"{number}. {status} {task['title']}")
 
             try:
-                task_number = int(input("Enter task number to complete: "))
+                task_number = int(input("\nEnter task number to complete: "))
 
                 if 1 <= task_number <= len(tasks):
                     tasks[task_number - 1]["completed"] = True
-                    print("Task completed!")
+                    print("\nTask completed!")
                 else:
-                    print("Invalid task number.")
+                    print("\nInvalid task number.")
 
             except ValueError:
-                print("Please enter a valid number.")
+                print("\nPlease enter a valid number.")
 
     elif choice == "4":
         if len(tasks) == 0:
-            print("No tasks to delete.")
+            print("\nNo tasks to delete.")
             print("0. Go back to menu")
 
-            input("Press 0 to go back to menu: ")
+            input("\nPress 0 to go back: ")
+            pause = False
 
         else:
+            print("\nYOUR TASKS")
+
             for number, task in enumerate(tasks, start=1):
                 print(f"{number}. {task['title']}")
 
             try:
-                task_number = int(input("Enter task number to delete: "))
+                task_number = int(input("\nEnter task number to delete: "))
 
                 if 1 <= task_number <= len(tasks):
                     tasks.pop(task_number - 1)
-                    print("Task deleted successfully!")
+                    print("\nTask deleted successfully!")
                 else:
-                    print("Invalid task number.")
+                    print("\nInvalid task number.")
 
             except ValueError:
-                print("Please enter a valid number.")
+                print("\nPlease enter a valid number.")
 
     elif choice == "5":
-        print("Goodbye!")
+        print("\nGoodbye!")
         break
 
     else:
-        print("Invalid option")
+        print("\nInvalid option.")
+
+    if pause:
+        input("\nPress Enter to return to menu...")
