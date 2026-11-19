@@ -18,7 +18,7 @@ This project was created as a learning assignment to practice Python programming
 
 ## Requirements
 
-- Python 3.9 or higher
+- Python 3.9 or higher (tested using Python 3.12 in Docker)
 - Docker (optional)
 
 The Docker image uses Python 3.12-slim.
@@ -28,7 +28,7 @@ The Docker image uses Python 3.12-slim.
 - `main.py` - Main application
 - `Dockerfile` - Docker configuration
 - `.gitignore` - Files excluded from Git
-- `tasks.json` - Automatically created to store tasks locally
+- `tasks.json` - Automatically generated locally when tasks are saved (not included in Git)
 
 ## Running with Python
 
