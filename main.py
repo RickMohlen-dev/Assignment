@@ -110,9 +110,19 @@ while True:
                 if not isinstance(task, dict):
                     raise ValueError("Invalid task data")
 
+                if not isinstance(task.get("title"), str):
+                    raise ValueError("Invalid task title")
+
+                if not isinstance(task.get("completed"), bool):
+                    raise ValueError("Invalid task status")
+
                 if "id" not in task:
                     task["id"] = str(uuid.uuid4())
-
+                else:
+                    try:
+                        uuid.UUID(task["id"])
+                    except (ValueError, TypeError, AttributeError):
+                        raise ValueError("Invalid task ID")
             tasks = loaded_tasks
 
             print("\nTasks loaded successfully!")

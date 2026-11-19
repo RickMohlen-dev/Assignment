@@ -1,12 +1,7 @@
 [
     {
-        "id": "542c416c-6e41-410d-ad79-40a4145c0b54",
-        "title": "Hoi",
-        "completed": false
-    },
-    {
-        "id": "47cab8bc-4acf-4d12-8d34-6aff79902d0c",
-        "title": "Doei",
+        "id": "123",
+        "title": "Test invalid UUID",
         "completed": false
     }
 ]
