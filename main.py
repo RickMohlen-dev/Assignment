@@ -1,5 +1,5 @@
 import os
-
+import json
 tasks = []
 
 while True:
@@ -12,8 +12,9 @@ while True:
     print("2. List tasks")
     print("3. Complete task")
     print("4. Delete task")
-    print("5. Exit")
-
+    print("5. Save tasks")
+    print("6. Load tasks")
+    print("7. Exit")
     choice = input("\nChoose an option: ")
 
     pause = True
@@ -90,6 +91,22 @@ while True:
                 print("\nPlease enter a valid number.")
 
     elif choice == "5":
+        with open("tasks.json", "w") as file:
+            json.dump(tasks, file, indent=4)
+
+        print("\nTasks saved successfully!")
+
+    elif choice == "6":
+        try:
+            with open("tasks.json", "r") as file:
+                tasks = json.load(file)
+
+            print("\nTasks loaded successfully!")
+
+        except FileNotFoundError:
+            print("\nNo saved tasks found.")
+
+    elif choice == "7":
         print("\nGoodbye!")
         break
 

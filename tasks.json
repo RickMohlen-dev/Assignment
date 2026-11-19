@@ -1,0 +1,10 @@
+[
+    {
+        "title": "Learn Python",
+        "completed": true
+    },
+    {
+        "title": "Learn Java",
+        "completed": false
+    }
+]
