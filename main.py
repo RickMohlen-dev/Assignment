@@ -46,13 +46,17 @@ while True:
             for number, task in enumerate(tasks, start=1):
                 print(f"{number}. {task['title']}")
 
-            task_number = int(input("Enter task number to complete: "))
+            try:
+                task_number = int(input("Enter task number to complete: "))
 
-            if 1 <= task_number <= len(tasks):
-                tasks[task_number - 1]["completed"] = True
-                print("Task completed!")
-            else:
-                print("Invalid task number.")
+                if 1 <= task_number <= len(tasks):
+                    tasks[task_number - 1]["completed"] = True
+                    print("Task completed!")
+                else:
+                    print("Invalid task number.")
+
+            except ValueError:
+                print("Please enter a valid number.")
 
     elif choice == "4":
         if len(tasks) == 0:
@@ -65,13 +69,17 @@ while True:
             for number, task in enumerate(tasks, start=1):
                 print(f"{number}. {task['title']}")
 
-            task_number = int(input("Enter task number to delete: "))
+            try:
+                task_number = int(input("Enter task number to delete: "))
 
-            if 1 <= task_number <= len(tasks):
-                tasks.pop(task_number - 1)
-                print("Task deleted successfully!")
-            else:
-                print("Invalid task number.")
+                if 1 <= task_number <= len(tasks):
+                    tasks.pop(task_number - 1)
+                    print("Task deleted successfully!")
+                else:
+                    print("Invalid task number.")
+
+            except ValueError:
+                print("Please enter a valid number.")
 
     elif choice == "5":
         print("Goodbye!")
