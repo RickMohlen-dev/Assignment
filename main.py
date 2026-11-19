@@ -1,5 +1,6 @@
 import os
 import json
+import uuid
 tasks = []
 
 while True:
@@ -23,6 +24,7 @@ while True:
         title = input("\nEnter task title: ")
 
         task = {
+            "id": str(uuid.uuid4()),
             "title": title,
             "completed": False
         }
@@ -99,12 +101,30 @@ while True:
     elif choice == "6":
         try:
             with open("tasks.json", "r") as file:
-                tasks = json.load(file)
+                loaded_tasks = json.load(file)
+
+            if not isinstance(loaded_tasks, list):
+                raise ValueError("Invalid task data")
+
+            for task in loaded_tasks:
+                if not isinstance(task, dict):
+                    raise ValueError("Invalid task data")
+
+                if "id" not in task:
+                    task["id"] = str(uuid.uuid4())
+
+            tasks = loaded_tasks
 
             print("\nTasks loaded successfully!")
 
         except FileNotFoundError:
             print("\nNo saved tasks found.")
+
+        except json.JSONDecodeError:
+            print("\nError: tasks.json contains invalid data.")
+
+        except ValueError:
+            print("\nError: Invalid task data.")
 
     elif choice == "7":
         print("\nGoodbye!")
