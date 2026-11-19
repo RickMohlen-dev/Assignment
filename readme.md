@@ -2,6 +2,8 @@
 
 A simple command-line Task Manager built with Python.
 
+This project was created as a learning assignment to practice Python programming, JSON file handling and Docker.
+
 ## Features
 
 - Add new tasks
@@ -16,6 +18,13 @@ A simple command-line Task Manager built with Python.
 
 - Python 3.9 or higher
 - Docker (optional, for running the application in a container)
+
+## Project Structure
+
+- `main.py` - Main application
+- `Dockerfile` - Docker configuration
+- `tasks.json` - Task storage (created when saving tasks)
+- `README.md` - Project documentation
 
 ## Running with Python
 
